@@ -19,6 +19,7 @@ export function Catalog({ gpus, allGpus }: { gpus: GpuCard[]; allGpus: GpuCard[]
   function toggle(id: number) { setSelected((current) => toggleSelection(current, id)); }
   return (
     <>
+      {gpus.length === 0 && <p className="rounded-2xl border border-line bg-card px-6 py-8 text-muted">Ничего не найдено. Измените фильтры или добавьте запись.</p>}
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {gpus.map((gpu) => (
           <li key={gpu.id} className="rounded-2xl border border-line bg-card p-5">

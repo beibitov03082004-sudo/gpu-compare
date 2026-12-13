@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useActionState } from "react";
-import type { FormState } from "@/app/actions";
+import { startTransition, useActionState, type FormEvent } from "react";
+import type { FormState } from "@/lib/gpus";
 type Props = {
   action: (state: FormState, formData: FormData) => Promise<FormState>;
   initial?: { id?: number; name: string; vendor: string; memoryGb: number; memoryType: string; busWidth: number; boostMhz: number; tdpW: number; releaseYear: number; tpuScore: number };
@@ -14,8 +14,15 @@ const fields = [
 ] as const;
 export function GpuForm({ action, initial }: Props) {
   const [state, formAction, pending] = useActionState(action, {});
+  // React 19 сбрасывает поля после form action, поэтому отправляем вручную:
+  // при ошибке сервера введённые значения остаются в форме.
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    startTransition(() => formAction(formData));
+  }
   return (
-    <form action={formAction} className="grid gap-4 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2">
+    <form action={formAction} onSubmit={handleSubmit} className="grid gap-4 rounded-2xl border border-line bg-card p-6 sm:grid-cols-2">
       {initial?.id && <input type="hidden" name="id" value={initial.id} />}
       <label className="grid gap-1 text-sm sm:col-span-2">
         <span>Производитель</span>
