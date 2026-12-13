@@ -2,6 +2,8 @@
 
 Учебное Next.js-приложение для каталога и сравнения видеокарт. Записи хранятся в PostgreSQL через Prisma.
 
+Развёрнутое приложение: https://gpu-compare-psi.vercel.app/ (доступ только после входа в Vercel, авторизации в самом приложении нет). Результаты проверок записаны в PLAN.md.
+
 ## Требования
 
 - Node.js 20+
@@ -75,7 +77,7 @@ Get-Item "$env:LOCALAPPDATA\npm-cache\_npx\*\node_modules\@futuretea\postgres-mc
    npm run db:deploy:seed
    ```
 
-4. Импортируйте репозиторий в Vercel и до первого развёртывания добавьте переменную DATABASE_URL со строкой с пулом.
+4. Импортируйте репозиторий в Vercel и до первого развёртывания добавьте переменную DATABASE_URL со строкой с пулом. Допишите в конец строки &connect_timeout=15: первое соединение с Neon может занять больше 5 секунд, которые Prisma ждёт по умолчанию.
 5. В приложении нет авторизации, поэтому ограничьте доступ: Settings → Deployment Protection → Vercel Authentication → All Deployments. Standard Protection основной адрес не закрывает. Проверьте адрес в окне инкогнито: должен открыться вход Vercel.
 
 Файлы .env, .env.mcp, .env.neon, node_modules и файлы сборки не добавляйте в Git.
