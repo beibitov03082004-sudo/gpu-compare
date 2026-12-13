@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "gpu-postgres-readonly": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@futuretea/postgres-mcp-server@0.4.0"],
+      "envFile": "${workspaceFolder}/.env.mcp"
+    }
+  }
+}

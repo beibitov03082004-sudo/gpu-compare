@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@theme {
+  --color-graphite: #121417;
+  --color-panel: #2a2f36;
+  --color-card: #343a42;
+  --color-line: #4b5563;
+  --color-ink: #e5e7eb;
+  --color-muted: #9ca3af;
+  --color-accent: #22c55e;
+  --color-accent-dark: #166534;
+}
+body { background: #121417; color: #e5e7eb; }
+.field { width: 100%; border: 1px solid #4b5563; border-radius: .65rem; background: #121417; padding: .65rem .8rem; color: #e5e7eb; }
+.field:focus { outline: 2px solid #22c55e; outline-offset: 1px; }
+.button-primary { border-radius: .65rem; background: #166534; padding: .65rem 1rem; font-weight: 600; color: #e5e7eb; }
+.button-primary:hover { background: #15803d; }
+.button-primary:disabled { cursor: wait; opacity: .65; }
+.button-secondary { border: 1px solid #4b5563; border-radius: .65rem; background: #2a2f36; padding: .55rem .8rem; color: #e5e7eb; }
+.button-secondary:hover { border-color: #22c55e; }
+.button-secondary:disabled { cursor: not-allowed; opacity: .55; }

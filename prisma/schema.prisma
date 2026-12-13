@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Vendor {
+  NVIDIA
+  AMD
+  Intel
+}
+
+model Gpu {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  vendor      Vendor
+  memoryGb    Int
+  memoryType  String
+  busWidth    Int
+  boostMhz    Int
+  tdpW        Int
+  releaseYear Int
+  tpuScore    Float
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
