@@ -12,7 +12,7 @@
 
 1. Скопируйте .env.example в .env.
 2. Убедитесь, что DATABASE_URL и TEST_DATABASE_URL указывают на локальную базу из Compose.
-3. Установите зависимости: npm install.
+3. Установите зависимости: npm install. Если установка обрывается с ошибкой ECONNRESET, повторите команду: Prisma скачивает движок отдельно.
 4. Запустите PostgreSQL: npm run db:up.
 5. Примените миграции и заполните каталог: npm run db:migrate, затем npm run db:seed.
 6. Запустите приложение: npm run dev, откройте http://localhost:3000.
