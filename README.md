@@ -50,4 +50,32 @@
 3. Скопируйте .env.mcp.example в .env.mcp и впишите тот же пароль. Файл .env.mcp игнорируется Git.
 4. Откройте папку проекта в Cursor, перезапустите MCP-сервер и прочитайте строку из Gpu по ID.
 
-.env, .env.mcp, node_modules и файлы сборки не добавляйте в Git.
+### Windows: сервер сразу закрывается (Connection closed)
+
+В пакете версии 0.4.0 для Windows нет файла libwinpthread-1.dll, поэтому сервер не запускается. Файл есть в Git for Windows. После первой попытки подключения, когда npx уже скачал пакет, выполните в обычном PowerShell и перезапустите MCP-сервер в Cursor:
+
+```powershell
+$git = Split-Path (Split-Path (Get-Command git).Source)
+Get-Item "$env:LOCALAPPDATA\npm-cache\_npx\*\node_modules\@futuretea\postgres-mcp-server-windows-amd64\bin" |
+  ForEach-Object { Copy-Item "$git\ucrt64\bin\libwinpthread-1.dll" $_.FullName }
+```
+
+После очистки кэша npx файл нужно скопировать снова.
+
+## Развёртывание (Vercel и Neon)
+
+Для развёрнутого приложения нужна отдельная учебная база, не локальная.
+
+1. Создайте проект PostgreSQL в Neon. Понадобятся две строки подключения: прямая (direct) для миграций и с пулом (pooled) для приложения.
+2. Скопируйте .env.neon.example в .env.neon и впишите прямую строку. Файл игнорируется Git.
+3. Примените миграции и заполните каталог:
+
+   ```powershell
+   npm run db:deploy
+   npm run db:deploy:seed
+   ```
+
+4. Импортируйте репозиторий в Vercel и до первого развёртывания добавьте переменную DATABASE_URL со строкой с пулом.
+5. В приложении нет авторизации, поэтому ограничьте доступ: Settings → Deployment Protection → Vercel Authentication → All Deployments. Standard Protection основной адрес не закрывает. Проверьте адрес в окне инкогнито: должен открыться вход Vercel.
+
+Файлы .env, .env.mcp, .env.neon, node_modules и файлы сборки не добавляйте в Git.

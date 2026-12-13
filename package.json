@@ -8,6 +8,8 @@
     "db:up": "docker compose up -d",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
+    "db:deploy": "node --env-file=.env.neon node_modules/prisma/build/index.js migrate deploy",
+    "db:deploy:seed": "node --env-file=.env.neon node_modules/prisma/build/index.js db seed",
     "test": "tsx --test tests/validation.test.ts",
     "test:db": "tsx --test tests/scenarios.test.ts",
     "typecheck": "tsc --noEmit",
