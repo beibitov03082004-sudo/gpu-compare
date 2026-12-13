@@ -11,7 +11,7 @@
 ## Запуск
 
 1. Скопируйте .env.example в .env.
-2. Убедитесь, что DATABASE_URL указывает на локальную базу из Compose.
+2. Убедитесь, что DATABASE_URL и TEST_DATABASE_URL указывают на локальную базу из Compose.
 3. Установите зависимости: npm install.
 4. Запустите PostgreSQL: npm run db:up.
 5. Примените миграции и заполните каталог: npm run db:migrate, затем npm run db:seed.
@@ -19,7 +19,8 @@
 
 ## Проверки
 
-- npm test — автотесты проверки ввода и расчёта сравнения.
+- npm test — автотесты проверки ввода и расчёта сравнения, база не нужна.
+- npm run test:db — автотесты создания, просмотра и изменения записей. Нужна запущенная база (npm run db:up). Тесты сами применяют миграции и работают в отдельной схеме test из TEST_DATABASE_URL; каталог приложения в схеме public не меняется.
 - npm run typecheck — проверка TypeScript.
 - npm run build — production-сборка.
 
@@ -32,6 +33,21 @@
 
 ## Cursor MCP (PostgreSQL только для чтения)
 
-В проекте есть конфигурация .cursor/mcp.json и SQL для отдельной роли в prisma/mcp-readonly.sql. После запуска базы примените SQL от администратора. Затем задайте пароль роли интерактивно командой psql: \password gpu_mcp_reader. Скопируйте .env.mcp.example в .env.mcp и впишите тот же пароль. Файл .env.mcp игнорируется Git. Откройте папку проекта в Cursor и перезапустите MCP-сервер, затем прочитайте строку из Gpu по ID. MCP не изменяет данные; приложение подключается к БД под отдельной ролью gpu.
+В проекте есть конфигурация .cursor/mcp.json и SQL для отдельной роли в prisma/mcp-readonly.sql. MCP не изменяет данные; приложение подключается к БД под отдельной ролью gpu.
+
+1. После запуска базы и миграций создайте роль (PowerShell):
+
+   ```powershell
+   Get-Content prisma/mcp-readonly.sql | docker compose exec -T db psql -U gpu -d gpus
+   ```
+
+2. Задайте пароль роли. Команда спросит его интерактивно:
+
+   ```powershell
+   docker compose exec db psql -U gpu -d gpus -c "\password gpu_mcp_reader"
+   ```
+
+3. Скопируйте .env.mcp.example в .env.mcp и впишите тот же пароль. Файл .env.mcp игнорируется Git.
+4. Откройте папку проекта в Cursor, перезапустите MCP-сервер и прочитайте строку из Gpu по ID.
 
 .env, .env.mcp, node_modules и файлы сборки не добавляйте в Git.
